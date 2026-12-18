@@ -2,6 +2,8 @@
 
 课程《静态网站设计》期末作品，纯静态多页站点。
 
+**线上访问：** https://cheng-q-xing.github.io/heitu-zhigeng/
+
 ## 打开方式
 
 解压后进入本文件夹，双击 `index.html` 即可浏览，无需安装任何环境。
