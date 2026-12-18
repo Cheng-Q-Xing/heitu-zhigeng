@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>示范基地 · 厚土知耕</title>
+<meta name="description" content="吉林省内八个黑土地保护示范基地，可按模式筛选：梨树模式、秸秆覆盖、数字农田、绿色防控、盐碱地改良。">
+<link rel="stylesheet" href="css/style.css?v=20261216g">
+</head>
+<body data-page="bases">
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="厚土知耕首页">
+      <span class="brand-mark">厚</span>
+      <span class="brand-text"><strong>厚土知耕</strong><span>HEITU AGRI-DATA</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html" data-page="home">首页</a>
+      <a href="about.html" data-page="about">黑土之困</a>
+      <a href="tech.html" data-page="tech">技术体系</a>
+      <a href="data.html" data-page="data">数据看板</a>
+      <a href="bases.html" data-page="bases">示范基地</a>
+      <a href="learn.html" data-page="learn">知耕课堂</a>
+      <a href="gallery.html" data-page="gallery">影像档案</a>
+      <a class="nav-cta" href="join.html" data-page="join">申请合作</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container crumb"><a href="index.html">首页</a> / 示范基地</div>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Demonstration Bases</span>
+      <h1>示范基地</h1>
+      <p class="lead">八个基地拼成一张田块图：核心区占大块，其余按模式错落排布。筛选时剩余地块会平滑归位，点开任意一块，档案从右侧滑出；键盘也能用方向键逐块浏览。</p>
+      <div class="rule"></div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:6px">
+    <div class="container">
+      <div class="filters reveal" id="filters" role="group" aria-label="按模式筛选基地">
+        <button class="chip" data-mode="全部" aria-pressed="true">全部</button>
+        <button class="chip" data-mode="梨树模式" aria-pressed="false">梨树模式</button>
+        <button class="chip" data-mode="秸秆覆盖" aria-pressed="false">秸秆覆盖</button>
+        <button class="chip" data-mode="数字农田" aria-pressed="false">数字农田</button>
+        <button class="chip" data-mode="绿色防控" aria-pressed="false">绿色防控</button>
+        <button class="chip" data-mode="盐碱地改良" aria-pressed="false">盐碱地改良</button>
+      </div>
+
+      <p style="font-size:.86rem;color:var(--ink-light);text-indent:0;margin-bottom:20px">
+        当前共 <strong id="baseCount" style="color:var(--forest)">8</strong> 个基地　·　键盘：← → ↑ ↓ 按方位移动，Enter 打开档案，Esc 关闭
+      </p>
+
+      <div class="base-grid" id="baseGrid"></div>
+      <div class="empty-tip" id="emptyTip">该模式下暂无基地，换一个筛选条件试试。</div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container split">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:18px"><h2><span class="num">02</span>基地怎么选点</h2></div>
+        <p class="body">选点先看代表性：地块的土壤类型、坡度、秸秆量要能代表周边一大片，示范才有说服力。其次看交通与机具进出条件，观摩队伍和播种机都得开得进去。</p>
+        <p class="body">每个基地都设对照区，同一片地、同一品种、同一播期，只差耕作方式。没有对照，增产数字就说不清是技术带来的还是年景好。</p>
+        <p class="body">基地还承担培训功能。合作社带机具来现场学一遍，比在会议室看幻灯片管用；机具调试的深浅、镇压力度，必须在地里摸过才知道。</p>
+      </div>
+      <figure class="figure reveal">
+        <img src="images/training.jpg" alt="田间地头的农技培训现场">
+        <figcaption>田间培训：农技人员用平板讲解播种深度与施肥量</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container" style="display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:center">
+      <div class="reveal">
+        <h2 style="font-size:1.6rem;margin-bottom:6px">想把自家地块纳入示范？</h2>
+        <p style="margin:0;color:var(--ink-soft)">填写面积、作物与作业需求，农技员会到田评估。</p>
+      </div>
+      <div class="reveal"><a class="btn btn-primary" href="join.html">提交合作申请</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark">厚</span>
+          <div class="brand-text"><strong style="color:#fff">厚土知耕</strong><span style="color:#8fa885">HEITU AGRI-DATA</span></div>
+        </div>
+        <p>面向吉林黑土区的智慧农业信息平台。整理保护性耕作技术、农情数据与示范基地信息，服务合作社、农技站与研学团队。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="about.html">黑土之困</a>
+        <a href="tech.html">技术体系</a>
+        <a href="data.html">数据看板</a>
+      </div>
+      <div>
+        <h4>服务入口</h4>
+        <a href="bases.html">示范基地</a>
+        <a href="learn.html">知耕课堂</a>
+        <a href="gallery.html">影像档案</a>
+        <a href="join.html">合作申请</a>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <p>邮箱：houdu@example.edu.cn</p>
+        <p>电话：0432-0000 0000</p>
+        <p>地址：吉林省吉林市 · 黑土地保护推广站</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2024</span> 厚土知耕 · 课程期末静态网站作品</span>
+      <span>数据为教学演示整理，页面为纯静态实现</span>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" aria-label="返回顶部">↑</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看">
+  <button class="close" aria-label="关闭">✕</button>
+  <img src="" alt="">
+  <div class="cap"></div>
+</div>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="base-drawer" id="baseDrawer" role="dialog" aria-modal="false" aria-label="基地档案">
+  <button class="drawer-close" id="drawerClose" aria-label="关闭档案">✕</button>
+  <div class="drawer-media">
+    <img id="drawerImg" src="" alt="">
+    <span class="drawer-mode" id="drawerMode"></span>
+  </div>
+  <div class="drawer-body">
+    <p class="drawer-kicker">FIELD RECORD · 基地档案</p>
+    <h2 id="drawerTitle"></h2>
+    <p class="drawer-meta" id="drawerMeta"></p>
+    <p class="drawer-desc" id="drawerDesc"></p>
+    <div class="drawer-stats">
+      <div><b id="drawerSoil"></b><span>有机质年变化 g/kg</span></div>
+      <div><b id="drawerYield"></b><span>较对照田增产</span></div>
+    </div>
+    <div class="drawer-nav">
+      <button id="drawerPrev">← 上一个</button>
+      <span class="drawer-idx" id="drawerIdx">01 / 08</span>
+      <button id="drawerNext">下一个 →</button>
+    </div>
+    <a class="btn btn-primary" href="join.html" style="justify-content:center">申请共建这类示范田</a>
+  </div>
+</aside>
+
+<script src="js/data.js?v=20261216g"></script>
+<script src="js/main.js?v=20261216g"></script>
+</body>
+</html>

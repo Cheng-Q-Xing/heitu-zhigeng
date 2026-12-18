@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>厚土知耕 · 吉林黑土地保护与智慧农业平台</title>
+<meta name="description" content="厚土知耕是面向吉林黑土区的智慧农业信息平台，提供保护性耕作技术、农情数据、示范基地信息与合作社服务申请。">
+<link rel="stylesheet" href="css/style.css?v=20261216g">
+</head>
+<body data-page="home">
+
+<!-- ========== 顶部导航（各页一致） ========== -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="厚土知耕首页">
+      <span class="brand-mark">厚</span>
+      <span class="brand-text"><strong>厚土知耕</strong><span>HEITU AGRI-DATA</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html" data-page="home">首页</a>
+      <a href="about.html" data-page="about">黑土之困</a>
+      <a href="tech.html" data-page="tech">技术体系</a>
+      <a href="data.html" data-page="data">数据看板</a>
+      <a href="bases.html" data-page="bases">示范基地</a>
+      <a href="learn.html" data-page="learn">知耕课堂</a>
+      <a href="gallery.html" data-page="gallery">影像档案</a>
+      <a class="nav-cta" href="join.html" data-page="join">申请合作</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ========== 首页轮播 ========== -->
+  <section class="hero" id="hero" tabindex="0" aria-label="首页轮播">
+    <div class="hero-slide is-active" style="background-image:url('images/hero-soil.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('images/hero-notill.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('images/hero-drone.jpg')"></div>
+
+    <div class="container hero-inner">
+      <span class="eyebrow">智慧农业 · 黑土地保护</span>
+      <h1>厚土知耕</h1>
+      <div class="en">HEITU AGRI-DATA PLATFORM</div>
+      <p>把梨树模式的田间经验、物联网监测与遥感数据，整理成合作社看得懂、用得上的信息：哪块地该免耕，哪块地该补肥，秸秆留多少，数据说了算。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="bases.html">浏览示范基地</a>
+        <a class="btn btn-ghost" href="tech.html">了解保护性耕作</a>
+        <a class="btn btn-ghost btn-film" href="gallery.html#filmStory"><span aria-hidden="true">▶</span> 看 30 秒短片</a>
+      </div>
+    </div>
+
+    <div class="hero-cap" id="heroCap">黑土地 · 春耕前的翻耕垄沟</div>
+    <div class="hero-dots" role="tablist" aria-label="轮播指示">
+      <button data-index="0" aria-current="true" aria-label="第 1 张"></button>
+      <button data-index="1" aria-current="false" aria-label="第 2 张"></button>
+      <button data-index="2" aria-current="false" aria-label="第 3 张"></button>
+    </div>
+    <div class="hero-arrows">
+      <button data-step="-1" aria-label="上一张">‹</button>
+      <button data-step="1" aria-label="下一张">›</button>
+    </div>
+  </section>
+
+  <!-- ========== 关键数字 ========== -->
+  <div class="container">
+    <div class="kpi-bar">
+      <div class="kpi-item">
+        <div class="kpi-num"><span data-count="41.1" data-decimals="1">0</span><span>万 km²</span></div>
+        <div class="kpi-label">东北黑土区耕地面积</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num"><span data-count="8">0</span><span>个</span></div>
+        <div class="kpi-label">示范基地覆盖县市</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num"><span data-count="36">0</span><span>%</span></div>
+        <div class="kpi-label">示范田平均节肥比例</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num"><span data-count="12">0</span><span>年</span></div>
+        <div class="kpi-label">长期定位观测年限</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 核心业务 ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">01</span>平台能做什么</h2>
+        <span class="sub">技术推广 ｜ 数据服务 ｜ 基地共建 ｜ 培训研学</span>
+      </div>
+      <div class="grid g-4">
+        <article class="svc reveal">
+          <div class="ico">垄</div>
+          <h3>保护性耕作推广</h3>
+          <p>把免耕播种、秸秆覆盖、条带耕作的技术要点拆成可执行的作业规程，按地块给建议。</p>
+          <a class="more" href="tech.html">技术体系 →</a>
+        </article>
+        <article class="svc reveal">
+          <div class="ico">数</div>
+          <h3>农情数据服务</h3>
+          <p>墒情、地温、降水、虫情与遥感长势分级，按网格汇总成一张能看懂的图。</p>
+          <a class="more" href="data.html">数据看板 →</a>
+        </article>
+        <article class="svc reveal">
+          <div class="ico">田</div>
+          <h3>示范基地共建</h3>
+          <p>合作社可申请共建示范田，由农技员现场定方案，机具统一调配、统一作业。</p>
+          <a class="more" href="bases.html">示范基地 →</a>
+        </article>
+        <article class="svc reveal">
+          <div class="ico">课</div>
+          <h3>培训与研学</h3>
+          <p>田间课堂、机具操作培训、中学生研学线路，把黑土地保护讲给更多人听。</p>
+          <a class="more" href="learn.html">知耕课堂 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 黑土之困 ========== -->
+  <section class="section band">
+    <div class="container split">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:22px">
+          <h2><span class="num">02</span>黑土正在变薄</h2>
+        </div>
+        <blockquote class="quote">
+          “一两黑土二两油。”黑土层的厚度，直接决定这块地能打多少粮。
+          <cite>—— 东北农区流传的农谚</cite>
+        </blockquote>
+        <p class="body">黑土是草原植被在冷凉湿润条件下，经过长期腐殖质积累形成的土壤。自然状态下积累一厘米黑土层约需两百年，而一场大水、一次过度翻耕，几年就能把表土带走。</p>
+        <p class="body">长期翻耕、秸秆离田、顺坡耕作，让表土暴露在风蚀与水蚀之下。黑土层变薄，保水保肥能力随之下降，只能靠多施肥维持产量，形成越种越瘦的循环。</p>
+        <a class="btn btn-line" href="about.html" style="margin-top:8px">看黑土退化的四个信号</a>
+      </div>
+      <figure class="figure reveal">
+        <img src="images/soil-profile.jpg" alt="黑土地土壤剖面，上层深黑色腐殖质土层与下层母质分界清晰">
+        <figcaption>黑土剖面：上部深黑色为腐殖质层，越往下颜色越浅，地力差异一眼可见</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========== 数据预览 ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">03</span>十二年观测，数据在说话</h2>
+        <span class="sub">数据来源：示范基地长期定位观测与遥感分级</span>
+      </div>
+      <div class="data-grid">
+        <div class="chart-card reveal">
+          <h3>土壤有机质含量变化</h3>
+          <div class="cap">单位 g/kg ｜ 2019—2024 年 ｜ 0—20 cm 耕层</div>
+          <canvas id="chartOrganic" data-ratio="0.48" aria-label="土壤有机质变化折线图"></canvas>
+          <div class="legend">
+            <span><i style="background:#2f7a52"></i>免耕覆盖</span>
+            <span><i style="background:#c9b79a"></i>常规翻耕</span>
+          </div>
+        </div>
+        <div class="chart-card reveal">
+          <h3>遥感长势分级占比</h3>
+          <div class="cap">2024 年 7 月 ｜ 示范片全域 500 米网格</div>
+          <canvas id="chartNdvi" data-ratio="0.78" aria-label="长势分级环形图"></canvas>
+          <div class="legend">
+            <span><i style="background:#2f7a52"></i>优 38%</span>
+            <span><i style="background:#7fae5a"></i>良 34%</span>
+            <span><i style="background:#d8c98a"></i>中 21%</span>
+            <span><i style="background:#c98b5a"></i>弱 7%</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:26px" class="reveal">
+        <a class="btn btn-primary" href="data.html">进入完整数据看板</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 影像带 ========== -->
+  <section class="section tight band">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">04</span>田间影像</h2>
+        <span class="sub">悬停暂停 · 点击放大</span>
+      </div>
+    </div>
+    <div class="strip reveal">
+      <div class="strip-track" id="stripA"></div>
+    </div>
+  </section>
+
+  <!-- ========== 示范基地预览 ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">05</span>八个示范基地</h2>
+        <span class="sub">梨树模式 ｜ 秸秆覆盖 ｜ 数字农田 ｜ 绿色防控</span>
+      </div>
+      <div class="case">
+        <article class="case-item reveal">
+          <img src="images/hero-notill.jpg" alt="梨树县保护性耕作核心区免耕播种作业">
+          <div class="case-body">
+            <span class="tag">梨树模式</span>
+            <h3>梨树县高家村核心区</h3>
+            <p>秸秆全覆盖、免耕播种、宽窄行交替，连片三千亩，十年不翻耕。</p>
+          </div>
+        </article>
+        <article class="case-item reveal">
+          <img src="images/station.jpg" alt="榆树市物联网监测示范点">
+          <div class="case-body">
+            <span class="tag">数字农田</span>
+            <h3>榆树物联网监测点</h3>
+            <p>每两百亩一套监测设备，墒情与地温每十分钟回传一次。</p>
+          </div>
+        </article>
+        <article class="case-item reveal">
+          <img src="images/hero-drone.jpg" alt="前郭稻田无人机绿色防控作业">
+          <div class="case-body">
+            <span class="tag">绿色防控</span>
+            <h3>前郭稻田防控片区</h3>
+            <p>以监测预警替代定时打药，防治次数由四次降到两次。</p>
+          </div>
+        </article>
+      </div>
+      <div style="margin-top:30px" class="reveal">
+        <a class="btn btn-line" href="bases.html">查看全部基地与筛选</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 知耕课堂 ========== -->
+  <section class="section band">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">06</span>知耕课堂</h2>
+        <span class="sub">三个问题，把黑土地讲明白</span>
+      </div>
+      <div class="grid g-3">
+        <article class="svc reveal">
+          <div class="ico">土</div>
+          <h3>黑土是怎么来的</h3>
+          <p>一厘米黑土要长两百年。它由什么组成，又为什么会变薄？</p>
+          <a class="more" href="learn.html">进入课堂 →</a>
+        </article>
+        <article class="svc reveal">
+          <div class="ico">耕</div>
+          <h3>免耕为什么能增产</h3>
+          <p>不翻地，土体结构得以保留；秸秆覆盖减少蒸发，第四年起产量回升。</p>
+          <a class="more" href="learn.html">进入课堂 →</a>
+        </article>
+        <article class="svc reveal">
+          <div class="ico">智</div>
+          <h3>数据怎么指导种地</h3>
+          <p>墒情站看趋势，遥感看长势，无人机看细节，三类数据叠起来用。</p>
+          <a class="more" href="learn.html">进入课堂 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 合作流程 ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">07</span>合作社怎么加入</h2>
+        <span class="sub">四步完成，全程不收费</span>
+      </div>
+      <div class="grid g-4">
+        <article class="svc reveal"><div class="ico">1</div><h3>线上提交申请</h3><p>填写合作社名称、面积、作物与需要的服务，两分钟内完成。</p></article>
+        <article class="svc reveal"><div class="ico">2</div><h3>农技员回电</h3><p>两个工作日内电话沟通，确认地块位置与作业时间。</p></article>
+        <article class="svc reveal"><div class="ico">3</div><h3>现场定方案</h3><p>到田查看秸秆量、土壤墒情与机具条件，出具作业建议单。</p></article>
+        <article class="svc reveal"><div class="ico">4</div><h3>统一作业与回访</h3><p>机具统一调配，作业后按网格回访出苗率与长势。</p></article>
+      </div>
+      <div style="margin-top:32px" class="reveal">
+        <a class="btn btn-primary" href="join.html">立即申请合作</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 结尾 CTA ========== -->
+  <section class="section tight band-dark">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap">
+      <div class="reveal">
+        <h2 style="font-size:1.7rem;margin-bottom:8px">藏粮于地，藏粮于技</h2>
+        <p style="margin:0;color:#c9d8c2">黑土地保护不是一句口号，是一块地一块地算出来的账。</p>
+      </div>
+      <div class="reveal" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-ghost" href="gallery.html">看田间影像</a>
+        <a class="btn btn-primary" href="join.html" style="background:var(--lime);color:var(--forest-2)">申请合作</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========== 页脚（各页一致） ========== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark">厚</span>
+          <div class="brand-text"><strong style="color:#fff">厚土知耕</strong><span style="color:#8fa885">HEITU AGRI-DATA</span></div>
+        </div>
+        <p>面向吉林黑土区的智慧农业信息平台。整理保护性耕作技术、农情数据与示范基地信息，服务合作社、农技站与研学团队。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="about.html">黑土之困</a>
+        <a href="tech.html">技术体系</a>
+        <a href="data.html">数据看板</a>
+      </div>
+      <div>
+        <h4>服务入口</h4>
+        <a href="bases.html">示范基地</a>
+        <a href="learn.html">知耕课堂</a>
+        <a href="gallery.html">影像档案</a>
+        <a href="join.html">合作申请</a>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <p>邮箱：houdu@example.edu.cn</p>
+        <p>电话：0432-0000 0000</p>
+        <p>地址：吉林省吉林市 · 黑土地保护推广站</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2024</span> 厚土知耕 · 课程期末静态网站作品</span>
+      <span>数据为教学演示整理，页面为纯静态实现</span>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" aria-label="返回顶部">↑</button>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看">
+  <button class="close" aria-label="关闭">✕</button>
+  <img src="" alt="">
+  <div class="cap"></div>
+</div>
+
+<script src="js/data.js?v=20261216g"></script>
+<script src="js/main.js?v=20261216g"></script>
+</body>
+</html>

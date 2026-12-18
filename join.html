@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合作申请 · 厚土知耕</title>
+<meta name="description" content="合作社、农技站与学校可在线申请黑土地保护合作：技术指导、数据服务、示范基地共建与研学参观。">
+<link rel="stylesheet" href="css/style.css?v=20261216g">
+</head>
+<body data-page="join">
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="厚土知耕首页">
+      <span class="brand-mark">厚</span>
+      <span class="brand-text"><strong>厚土知耕</strong><span>HEITU AGRI-DATA</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html" data-page="home">首页</a>
+      <a href="about.html" data-page="about">黑土之困</a>
+      <a href="tech.html" data-page="tech">技术体系</a>
+      <a href="data.html" data-page="data">数据看板</a>
+      <a href="bases.html" data-page="bases">示范基地</a>
+      <a href="learn.html" data-page="learn">知耕课堂</a>
+      <a href="gallery.html" data-page="gallery">影像档案</a>
+      <a class="nav-cta" href="join.html" data-page="join">申请合作</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container crumb"><a href="index.html">首页</a> / 合作申请</div>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Cooperation</span>
+      <h1>合作申请</h1>
+      <p class="lead">合作社、农技站、学校都可申请。填完这张表，农技员会在两个工作日内回电，确认地块位置与作业时间。带 <span style="color:#c0392b">*</span> 的为必填项。</p>
+      <div class="rule"></div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="container split" style="align-items:start">
+      <div class="reveal">
+        <form class="form-card" id="applyForm" novalidate>
+          <h2 style="font-size:1.25rem;margin-bottom:20px">申请信息</h2>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="name">申请人姓名<span class="req">*</span></label>
+              <input type="text" id="name" name="name" placeholder="请填写真实姓名">
+            </div>
+            <div class="field">
+              <label for="org">合作社 / 单位<span class="req">*</span></label>
+              <input type="text" id="org" name="org" placeholder="如：梨树县某某农机合作社">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">手机号<span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="11 位手机号，用于农技员回电">
+            </div>
+            <div class="field">
+              <label for="area">计划服务面积（亩）<span class="req">*</span></label>
+              <input type="number" id="area" name="area" min="1" step="1" placeholder="如：800">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>合作类型<span class="req">*</span></label>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="type" value="tech"> 技术指导</label>
+              <label class="choice"><input type="radio" name="type" value="data"> 数据服务</label>
+              <label class="choice"><input type="radio" name="type" value="base"> 基地共建</label>
+              <label class="choice"><input type="radio" name="type" value="visit"> 研学参观</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="visitDate">希望的到田日期<span class="req">*</span></label>
+            <input type="date" id="visitDate" name="visitDate">
+          </div>
+
+          <div class="field">
+            <label>需要的服务（可多选）<span class="req">*</span></label>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="need" value="notill"> 免耕播种作业</label>
+              <label class="choice"><input type="checkbox" name="need" value="soil"> 测土配方</label>
+              <label class="choice"><input type="checkbox" name="need" value="monitor"> 墒情监测</label>
+              <label class="choice"><input type="checkbox" name="need" value="drone"> 无人机植保</label>
+              <label class="choice"><input type="checkbox" name="need" value="train"> 现场培训</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="note">备注（选填）</label>
+            <textarea id="note" name="note" placeholder="如：地块在岗地，春季风大；希望重点讲解播种深度与镇压强度。"></textarea>
+          </div>
+
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">提交申请</button>
+            <button class="btn btn-line" type="reset" id="resetBtn">重置</button>
+          </div>
+          <p class="form-note">本表单为课程作业演示，提交结果不会发送到服务器，数据仅停留在当前页面。农技员回电为场景设定。</p>
+        </form>
+      </div>
+
+      <div class="reveal">
+        <div class="chart-card" style="margin-bottom:22px">
+          <h3>申请之后会发生什么</h3>
+          <div class="timeline" style="margin-top:16px">
+            <div class="tl-item"><div class="yr">第 1 步</div><h3>农技员回电</h3><p>两个工作日内电话确认地块位置、面积与作物。</p></div>
+            <div class="tl-item"><div class="yr">第 2 步</div><h3>到田查看</h3><p>看秸秆量、墒情、机具条件，出具作业建议单。</p></div>
+            <div class="tl-item"><div class="yr">第 3 步</div><h3>作业与监测</h3><p>机具统一调配，作业后按网格回访出苗与长势。</p></div>
+            <div class="tl-item"><div class="yr">第 4 步</div><h3>年度回访</h3><p>秋季测产与土壤化验，形成下一年的建议。</p></div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <p><strong>不收费：</strong>技术指导与培训由推广站承担，机具作业按亩收费，价格在到田评估后书面确认。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">02</span>常见问题</h2>
+        <span class="sub">申请前可以先看一眼</span>
+      </div>
+      <div class="grid g-3">
+        <article class="svc reveal"><div class="ico">面</div><h3>面积小能申请吗</h3><p>可以。低于 100 亩的散户由合作社统一组织，按片区集中作业，避免机具空跑。</p></article>
+        <article class="svc reveal"><div class="ico">地</div><h3>地块不连片怎么办</h3><p>连片 50 亩以上即可安排；过于零散的地块建议先加入合作社统一调配。</p></article>
+        <article class="svc reveal"><div class="ico">时</div><h3>什么时候申请合适</h3><p>秋季收获前最适合，便于同步安排秸秆处理；春季申请需提前两周预约机具。</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark">厚</span>
+          <div class="brand-text"><strong style="color:#fff">厚土知耕</strong><span style="color:#8fa885">HEITU AGRI-DATA</span></div>
+        </div>
+        <p>面向吉林黑土区的智慧农业信息平台。整理保护性耕作技术、农情数据与示范基地信息，服务合作社、农技站与研学团队。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="about.html">黑土之困</a>
+        <a href="tech.html">技术体系</a>
+        <a href="data.html">数据看板</a>
+      </div>
+      <div>
+        <h4>服务入口</h4>
+        <a href="bases.html">示范基地</a>
+        <a href="learn.html">知耕课堂</a>
+        <a href="gallery.html">影像档案</a>
+        <a href="join.html">合作申请</a>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <p>邮箱：houdu@example.edu.cn</p>
+        <p>电话：0432-0000 0000</p>
+        <p>地址：吉林省吉林市 · 黑土地保护推广站</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2024</span> 厚土知耕 · 课程期末静态网站作品</span>
+      <span>数据为教学演示整理，页面为纯静态实现</span>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" aria-label="返回顶部">↑</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看">
+  <button class="close" aria-label="关闭">✕</button>
+  <img src="" alt="">
+  <div class="cap"></div>
+</div>
+
+<script src="js/data.js?v=20261216g"></script>
+<script src="js/main.js?v=20261216g"></script>
+</body>
+</html>

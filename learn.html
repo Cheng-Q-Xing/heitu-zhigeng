@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知耕课堂 · 厚土知耕</title>
+<meta name="description" content="知耕课堂：黑土的形成、免耕增产的原理、数据如何指导种地，另附秸秆还田量与变量施肥节肥测算两个互动计算器。">
+<link rel="stylesheet" href="css/style.css?v=20261216g">
+</head>
+<body data-page="learn">
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="厚土知耕首页">
+      <span class="brand-mark">厚</span>
+      <span class="brand-text"><strong>厚土知耕</strong><span>HEITU AGRI-DATA</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html" data-page="home">首页</a>
+      <a href="about.html" data-page="about">黑土之困</a>
+      <a href="tech.html" data-page="tech">技术体系</a>
+      <a href="data.html" data-page="data">数据看板</a>
+      <a href="bases.html" data-page="bases">示范基地</a>
+      <a href="learn.html" data-page="learn">知耕课堂</a>
+      <a href="gallery.html" data-page="gallery">影像档案</a>
+      <a class="nav-cta" href="join.html" data-page="join">申请合作</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container crumb"><a href="index.html">首页</a> / 知耕课堂</div>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Learning Classroom</span>
+      <h1>知耕课堂</h1>
+      <p class="lead">三个问题，把黑土地讲明白：土是怎么来的，免耕为什么能增产，数据怎么变成作业单。页签可用左右方向键切换，页面下方还有两个可以动手拖动的小计算器。</p>
+      <div class="rule"></div>
+    </div>
+  </section>
+
+  <!-- 页签 -->
+  <section class="section tight">
+    <div class="container">
+      <div class="tabs reveal" id="lessonTabs" role="tablist" aria-label="课程章节">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-soil" id="tab-soil">黑土是怎么来的</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-notill" id="tab-notill" tabindex="-1">免耕为什么能增产</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-digital" id="tab-digital" tabindex="-1">数据怎么指导种地</button>
+      </div>
+
+      <div class="tab-panel is-active" id="panel-soil" role="tabpanel" aria-labelledby="tab-soil">
+        <div class="split">
+          <div>
+            <h3 style="font-size:1.35rem;margin-bottom:14px">一厘米黑土，需要两百年</h3>
+            <p class="body">黑土是草原植被在冷凉湿润条件下，经过长期腐殖质积累形成的土壤。枯草每年腐烂一部分，留下的有机质与矿物质结合，慢慢把表层染成深黑色。</p>
+            <p class="body">这个过程非常慢。自然状态下积累一厘米厚的黑土层，大约需要两百年；而一场大水、一次过度翻耕，可能几年就把表土带走。</p>
+            <p class="body">所以黑土地保护的核心不是“多施肥”，而是让表土留在地里：少动土、有覆盖、有根系，让土壤结构自己恢复。</p>
+            <ul style="color:var(--ink-soft);font-size:.94rem">
+              <li>黑土层厚度是地力的直接指标</li>
+              <li>有机质决定保水、保肥与团粒结构</li>
+              <li>风蚀与水蚀是表土流失的主要方式</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <img src="images/soil-profile.jpg" alt="黑土地土壤剖面分层">
+            <figcaption>腐殖质层越厚，颜色越深，保水保肥能力越强</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-notill" role="tabpanel" aria-labelledby="tab-notill">
+        <div class="split">
+          <div>
+            <h3 style="font-size:1.35rem;margin-bottom:14px">不翻地，反而长得更好</h3>
+            <p class="body">传统翻耕把土壤翻松，短期透气性好，但也把土壤结构打碎、把水分蒸发掉，还会让秸秆埋进土里慢慢腐烂。</p>
+            <p class="body">免耕播种不翻动土层，只用开沟器在秸秆覆盖的地表切出一条窄缝，把种子和肥料放进去。土体结构保持完整，蚯蚓与根系通道不被破坏。</p>
+            <p class="body">连续多年免耕后，土壤团聚体增多，雨水下渗更快，抗旱能力提高；秸秆覆盖还抑制杂草、减少蒸发。这就是“越种越肥”的原因。</p>
+            <ul style="color:var(--ink-soft);font-size:.94rem">
+              <li>一次作业完成开沟、施肥、播种、镇压</li>
+              <li>秸秆覆盖率一般要求不低于 30%</li>
+              <li>前三年可能减产，第四年起趋于稳定并回升</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <img src="images/hero-notill.jpg" alt="免耕播种机在秸秆覆盖地块作业">
+            <figcaption>免耕播种：不翻土，只在秸秆覆盖地表切缝播种</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-digital" role="tabpanel" aria-labelledby="tab-digital">
+        <div class="split">
+          <div>
+            <h3 style="font-size:1.35rem;margin-bottom:14px">从“看天”到“看数”</h3>
+            <p class="body">一块地不是一个均匀的整体。低洼处墒情高、岗地失水快，同一袋肥撒下去，效果完全不同。</p>
+            <p class="body">物联网监测站每十分钟回传墒情、地温、降水与风速；卫星遥感按网格给出长势分级；无人机低空复核弱苗地块。三类数据叠在一起，才能判断哪块地该补水、该补肥、该防虫。</p>
+            <p class="body">变量施肥把地块划成若干管理单元，按单元调整用量。示范田的化肥用量因此下降了三分之一左右，产量并未下降。</p>
+            <ul style="color:var(--ink-soft);font-size:.94rem">
+              <li>墒情站布点建议每 200 亩一套</li>
+              <li>遥感看长势，无人机看细节，墒情站看趋势</li>
+              <li>变量施肥的关键是管理单元划分</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <img src="images/station.jpg" alt="农田物联网监测站">
+            <figcaption>监测站：太阳能供电，墒情、地温、风速每十分钟回传</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 计算器 -->
+  <section class="section band">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">02</span>动手算一算</h2>
+        <span class="sub">拖动滑块，结果实时变化</span>
+      </div>
+
+      <div class="grid g-2">
+        <div class="calc reveal">
+          <h3 style="font-size:1.1rem;margin-bottom:4px">秸秆还田量估算</h3>
+          <p style="font-size:.84rem;color:var(--ink-light);margin-bottom:18px">按草谷比 1 : 1.1 折算，看看一块地能留下多少秸秆。</p>
+          <div class="calc-row">
+            <label for="calcYield">亩产</label>
+            <input type="range" id="calcYield" min="400" max="1000" step="10" value="700" aria-label="亩产（公斤）">
+            <output id="outYield" for="calcYield">700 kg/亩</output>
+          </div>
+          <div class="calc-row">
+            <label for="calcArea">面积</label>
+            <input type="range" id="calcArea" min="50" max="3000" step="50" value="500" aria-label="面积（亩）">
+            <output id="outArea" for="calcArea">500 亩</output>
+          </div>
+          <div class="calc-result">
+            <div class="big" id="calcRes">385.0<small>吨秸秆还田</small></div>
+            <div class="desc">约相当于给土壤补回大量有机碳，同时避免焚烧排放。</div>
+          </div>
+          <p class="calc-note" id="calcNote"></p>
+        </div>
+
+        <div class="calc reveal">
+          <h3 style="font-size:1.1rem;margin-bottom:4px">变量施肥节肥测算</h3>
+          <p style="font-size:.84rem;color:var(--ink-light);margin-bottom:18px">示范田平均节肥 36%，换成你的面积能省多少？</p>
+          <div class="calc-row">
+            <label for="calcN">亩施纯氮</label>
+            <input type="range" id="calcN" min="10" max="30" step="1" value="20" aria-label="亩施纯氮（公斤）">
+            <output id="outN" for="calcN">20 kg/亩</output>
+          </div>
+          <div class="calc-row">
+            <label for="calcNArea">面积</label>
+            <input type="range" id="calcNArea" min="50" max="3000" step="50" value="500" aria-label="面积（亩）">
+            <output id="outNArea" for="calcNArea">500 亩</output>
+          </div>
+          <div class="calc-result">
+            <div class="big" id="calcNRes">3.60<small>吨纯氮可减</small></div>
+            <div class="desc">节肥来自测土配方与按长势分区施用，不是简单少施。</div>
+          </div>
+          <p class="calc-note" id="calcNNote"></p>
+        </div>
+      </div>
+      <div class="notice reveal" style="margin-top:24px">
+        <p>测算基于示范田平均值，仅用于课堂演示。实际节肥比例受土壤基础地力、作物种类、目标产量与当季降雨影响，需以本地测土配方结果为准。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一年农事 -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">03</span>一年里的四个节点</h2>
+        <span class="sub">保护性耕作不是一季的事</span>
+      </div>
+      <div class="grid g-4">
+        <article class="svc reveal"><div class="ico">春</div><h3>四月 · 播种</h3><p>地温稳定通过 8℃ 开播，播深 3—5 厘米，播后镇压，秸秆多的地块加重镇压。</p></article>
+        <article class="svc reveal"><div class="ico">夏</div><h3>六至七月 · 田管</h3><p>按墒情补灌、按虫情防治，弱苗地块定向补肥，不搞全田统一套餐。</p></article>
+        <article class="svc reveal"><div class="ico">秋</div><h3>九月末至十月 · 收获</h3><p>收获同时粉碎抛撒秸秆，均匀覆盖，不焚烧、不清运，为下一年留“被子”。</p></article>
+        <article class="svc reveal"><div class="ico">冬</div><h3>十一月至次年三月 · 越冬</h3><p>秸秆覆盖减少风蚀与蒸发，雪水蓄在土里，春季墒情更稳。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight band-dark">
+    <div class="container" style="display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:center">
+      <div class="reveal">
+        <h2 style="font-size:1.6rem;margin-bottom:6px">看完课堂，去地里看看</h2>
+        <p style="margin:0;color:#c9d8c2">影像档案收录了十一个田间场景，可放大细看。</p>
+      </div>
+      <div class="reveal"><a class="btn btn-primary" href="gallery.html" style="background:var(--lime);color:var(--forest-2)">进入影像档案</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark">厚</span>
+          <div class="brand-text"><strong style="color:#fff">厚土知耕</strong><span style="color:#8fa885">HEITU AGRI-DATA</span></div>
+        </div>
+        <p>面向吉林黑土区的智慧农业信息平台。整理保护性耕作技术、农情数据与示范基地信息，服务合作社、农技站与研学团队。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="about.html">黑土之困</a>
+        <a href="tech.html">技术体系</a>
+        <a href="data.html">数据看板</a>
+      </div>
+      <div>
+        <h4>服务入口</h4>
+        <a href="bases.html">示范基地</a>
+        <a href="learn.html">知耕课堂</a>
+        <a href="gallery.html">影像档案</a>
+        <a href="join.html">合作申请</a>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <p>邮箱：houdu@example.edu.cn</p>
+        <p>电话：0432-0000 0000</p>
+        <p>地址：吉林省吉林市 · 黑土地保护推广站</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2024</span> 厚土知耕 · 课程期末静态网站作品</span>
+      <span>数据为教学演示整理，页面为纯静态实现</span>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" aria-label="返回顶部">↑</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看">
+  <button class="close" aria-label="关闭">✕</button>
+  <img src="" alt="">
+  <div class="cap"></div>
+</div>
+
+<script src="js/data.js?v=20261216g"></script>
+<script src="js/main.js?v=20261216g"></script>
+</body>
+</html>

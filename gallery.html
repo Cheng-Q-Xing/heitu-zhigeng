@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>影像档案 · 厚土知耕</title>
+<meta name="description" content="黑土地与智慧农业田间影像档案：黑土春耕、免耕播种、无人机植保、土壤剖面、监测站、遥感地块等十一个场景。">
+<link rel="stylesheet" href="css/style.css?v=20261216g">
+</head>
+<body data-page="gallery">
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="厚土知耕首页">
+      <span class="brand-mark">厚</span>
+      <span class="brand-text"><strong>厚土知耕</strong><span>HEITU AGRI-DATA</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="index.html" data-page="home">首页</a>
+      <a href="about.html" data-page="about">黑土之困</a>
+      <a href="tech.html" data-page="tech">技术体系</a>
+      <a href="data.html" data-page="data">数据看板</a>
+      <a href="bases.html" data-page="bases">示范基地</a>
+      <a href="learn.html" data-page="learn">知耕课堂</a>
+      <a href="gallery.html" data-page="gallery">影像档案</a>
+      <a class="nav-cta" href="join.html" data-page="join">申请合作</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container crumb"><a href="index.html">首页</a> / 影像档案</div>
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Field Gallery</span>
+      <h1>影像档案</h1>
+      <p class="lead">一段 30 秒的短片，把春耕、风蚀、保土到归土讲成一条线；再往下是一台取景器，十一个田间场景装在里面，红点标出每一张该看哪里。</p>
+      <div class="rule"></div>
+    </div>
+  </section>
+
+<!-- 01 影像短片：30 秒四章 -->
+  <section class="section tight dark-zone" id="filmStory" style="padding-top:0;scroll-margin-top:76px">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">01</span>影像短片</h2>
+        <span class="sub">30 秒 ｜ 四章 ｜ 有解说</span>
+      </div>
+      <div class="film-block reveal">
+        <video id="archiveFilm" controls playsinline preload="metadata" poster="images/film-poster.jpg">
+          <source src="media/archive-film.mp4" type="video/mp4">
+          您的浏览器不支持视频播放，可直接查看下方的静态影像。
+        </video>
+        <div class="film-chapters" id="filmChapters" aria-label="短片章节">
+          <button data-t="0.6" class="on">01 春耕</button>
+          <button data-t="8.3">02 风蚀</button>
+          <button data-t="13.4">03 保土</button>
+          <button data-t="25.6">04 归土</button>
+          <span class="film-meta">1280×720 ｜ 29.5 秒 ｜ 实拍素材 Mixkit 免费商用，其余为本站 AI 配图与原创解说</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 影像取景器：主视窗 + 图上看点 + 胶片条 -->
+  <section class="section tight dark-zone">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">02</span>十一张影像</h2>
+        <span class="sub">点红点看细节 ｜ 点画面进暗房</span>
+      </div>
+      <div class="viewer" id="viewer">
+        <div class="viewer-frame" id="viewerFrame">
+          <img id="viewerImg" src="images/hero-soil.jpg" alt="翻耕后的黑土地垄沟" data-zoom="images/hero-soil.jpg" data-title="黑土春耕 · 翻耕后的垄沟">
+          <div class="frame-grid" aria-hidden="true"></div>
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+          <div class="hud hud-top">
+            <span class="hud-no" id="vNo">NO.01</span>
+            <span class="hud-title" id="vTitle">黑土春耕</span>
+            <span class="hud-place" id="vPlace">梨树 · 2024</span>
+          </div>
+          <div class="hud hud-bottom">
+            <span class="hud-cap" id="viewerCap">翻耕后的黑土垄沟，表层腐殖质呈深褐色</span>
+            <span class="hud-count" id="vCount">01 / 11</span>
+          </div>
+          <button class="vnav prev" id="vPrev" aria-label="上一张影像">←</button>
+          <button class="vnav next" id="vNext" aria-label="下一张影像">→</button>
+          <div class="spots" id="spots"></div>
+          <div class="spot-card" id="spotCard" role="status" aria-live="polite"></div>
+        </div>
+        <div class="film" id="film" aria-label="影像胶片条"></div>
+        <p class="film-tip">点击胶片切换 ｜ 图上红点为看点 ｜ 点击画面进入暗房 ｜ 键盘 ← → 翻片</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 音频解说 -->
+  <section class="section band">
+    <div class="container split">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:16px"><h2><span class="num">03</span>田间解说</h2></div>
+        <p class="body">这段解说面向第一次来示范基地的参观者，用一分钟讲清三件事：黑土为什么变薄，免耕为什么能把它留住，数据在其中起什么作用。</p>
+        <p class="body">参观时建议先听后看：听完解说再走进地里，脚下的秸秆、土层和墒情会更有实感。</p>
+        <div style="margin-top:16px">
+          <audio controls preload="metadata" style="width:100%;max-width:460px">
+            <source src="media/field-note.wav" type="audio/wav">
+            您的浏览器不支持音频播放，可直接阅读下方文字说明。
+          </audio>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="chart-card">
+          <h3>解说要点</h3>
+          <ul style="font-size:.9rem;color:var(--ink-soft);padding-left:1.2em;margin:12px 0 0">
+            <li>黑土层形成极慢，流失极快，保护的关键是让表土留在地里。</li>
+            <li>免耕不翻土，秸秆覆盖地表，减少风蚀水蚀、减少蒸发。</li>
+            <li>墒情站、遥感与无人机三类数据合起来，才能判断哪块地该干什么。</li>
+            <li>技术最终要落成一张作业单，否则数据只是好看的数字。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 看图提示 -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2><span class="num">04</span>看图先看这三处</h2>
+        <span class="sub">同样是田，差别在细节里</span>
+      </div>
+      <div class="grid g-3">
+        <article class="svc reveal"><div class="ico">覆</div><h3>看地表覆盖</h3><p>地表有没有秸秆、覆盖是否均匀，直接决定风刮不刮得走土、雨滴砸不砸得实。</p></article>
+        <article class="svc reveal"><div class="ico">土</div><h3>看土壤颜色</h3><p>深黑说明有机质高；发黄发白往往意味着表土已被带走或翻上来母质。</p></article>
+        <article class="svc reveal"><div class="ico">苗</div><h3>看出苗整齐度</h3><p>播深一致、镇压到位，出苗才齐；缺苗断垄多半是播种质量的问题。</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark">厚</span>
+          <div class="brand-text"><strong style="color:#fff">厚土知耕</strong><span style="color:#8fa885">HEITU AGRI-DATA</span></div>
+        </div>
+        <p>面向吉林黑土区的智慧农业信息平台。整理保护性耕作技术、农情数据与示范基地信息，服务合作社、农技站与研学团队。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="about.html">黑土之困</a>
+        <a href="tech.html">技术体系</a>
+        <a href="data.html">数据看板</a>
+      </div>
+      <div>
+        <h4>服务入口</h4>
+        <a href="bases.html">示范基地</a>
+        <a href="learn.html">知耕课堂</a>
+        <a href="gallery.html">影像档案</a>
+        <a href="join.html">合作申请</a>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <p>邮箱：houdu@example.edu.cn</p>
+        <p>电话：0432-0000 0000</p>
+        <p>地址：吉林省吉林市 · 黑土地保护推广站</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2024</span> 厚土知耕 · 课程期末静态网站作品</span>
+      <span>数据为教学演示整理，页面为纯静态实现</span>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" aria-label="返回顶部">↑</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看">
+  <button class="close" aria-label="关闭">✕</button>
+  <button class="lb-nav prev" aria-label="上一张">‹</button>
+  <button class="lb-nav next" aria-label="下一张">›</button>
+  <img src="" alt="">
+  <div class="cap"></div>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<script src="js/data.js?v=20261216g"></script>
+<script src="js/main.js?v=20261216g"></script>
+</body>
+</html>
