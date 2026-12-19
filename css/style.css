@@ -877,3 +877,86 @@ table.data tbody tr:hover{background:rgba(124,106,42,.08)}
 /* 首页首屏短片入口 */
 .btn-film{display:inline-flex;align-items:center;gap:8px}
 .btn-film span{font-size:.78em;opacity:.9}
+
+/* ===== 11 精修三件套（借鉴参考站的“统一标题装饰 / 卡片标签行 / 弹窗表单”，
+        内容全部换成黑土地自己的语言） ===== */
+
+/* 11.1 耕层剖面尺：把页头那条短横线改成 0—30cm 土层色阶
+     左深右浅＝腐殖质层→过渡层→母质层，刻度 11 道，像土壤剖面记录卡 */
+.page-head .rule{
+  width:min(460px,100%);height:12px;margin-top:24px;border-radius:0;position:relative;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(247,242,227,.42) 0 1px,transparent 1px 11.111%),
+    linear-gradient(90deg,#171410 0 30%,#3c3226 30% 58%,#6b543c 58% 82%,#8d6c4b 82% 100%);
+  box-shadow:inset 0 0 0 1px rgba(26,26,23,.55);
+}
+.page-head .rule::before,
+.page-head .rule::after{
+  position:absolute;top:calc(100% + 4px);font-size:13px;line-height:1;
+  letter-spacing:.08em;color:currentColor;opacity:.62;font-variant-numeric:tabular-nums;
+}
+.page-head .rule::before{content:"0 cm";left:0}
+.page-head .rule::after{content:"30 cm ｜ 耕层剖面";right:0}
+
+/* 11.2 卡片指标行：参考站用一排设施小图标，这里换成一排田间实测值，
+     扫一眼就能对比“做了什么、拿到多少结果” */
+.svc-metrics,.case-metrics{
+  display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none;
+}
+.svc-metrics li,.case-metrics li{
+  display:inline-flex;align-items:baseline;gap:5px;padding:2px 8px;
+  border:1px dashed rgba(124,106,42,.5);background:rgba(124,106,42,.06);
+  font-size:13px;line-height:1.5;letter-spacing:.02em;color:var(--ink-soft);
+}
+.svc-metrics b,.case-metrics b{
+  font-size:15px;font-weight:700;color:var(--accent);
+  font-variant-numeric:tabular-nums;line-height:1.1;
+}
+.case-metrics{margin-top:12px}
+.case-metrics li{border-style:solid;border-color:rgba(124,106,42,.3);background:rgba(124,106,42,.05)}
+
+/* 11.3 作业回执单：参考站的弹窗只到“提交成功”，这里补一张能打印的回执，
+     带单号、条形码占位与受理时间，答辩时可以现场演示 */
+.receipt-modal[hidden]{display:none}
+.receipt-modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:24px}
+.receipt-scrim{position:absolute;inset:0;background:rgba(10,10,8,.64);backdrop-filter:blur(2px)}
+.receipt-paper{
+  position:relative;width:min(520px,100%);max-height:88vh;overflow:auto;
+  background:var(--card);color:var(--ink);border:1px solid var(--ink);
+  padding:30px 30px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  animation:receiptIn .3s var(--ease);
+}
+@keyframes receiptIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.receipt-kicker{margin:0 0 10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+.receipt-paper h2{font-size:1.35rem;margin:0 0 6px}
+.receipt-no{margin:0 0 18px;font-size:13px;letter-spacing:.04em;color:var(--ink-light)}
+.receipt-no b{color:var(--accent);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.receipt-list{margin:0;padding:0;border-top:1px dashed rgba(26,26,23,.4)}
+.receipt-list div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed rgba(26,26,23,.2)}
+.receipt-list dt{flex:0 0 auto;margin:0;font-size:13px;letter-spacing:.04em;color:var(--ink-light)}
+.receipt-list dd{margin:0;text-align:right;font-size:14px;color:var(--ink)}
+.receipt-bar{
+  height:32px;margin:18px 0 12px;opacity:.72;
+  background-image:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,
+    var(--ink) 5px 6px,transparent 6px 11px,var(--ink) 11px 15px,transparent 15px 17px);
+}
+.receipt-tip{margin:0 0 18px;font-size:13px;line-height:1.75;color:var(--ink-light)}
+.receipt-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.receipt-close{
+  position:absolute;right:12px;top:10px;width:32px;height:32px;
+  border:1px solid var(--line);background:transparent;font-size:14px;line-height:1;
+}
+.receipt-close:hover{border-color:var(--ink)}
+@media (max-width:520px){
+  .receipt-paper{padding:24px 20px 20px}
+  .receipt-list div{flex-direction:column;gap:2px}
+  .receipt-list dd{text-align:left}
+}
+/* 打印：只留回执纸，A4 上半页就能装下 */
+@media print{
+  body{background:#fff!important}
+  body > *{display:none!important}
+  .receipt-modal{display:grid!important;position:static;inset:auto;padding:0;place-items:start}
+  .receipt-scrim,.receipt-close,.receipt-actions{display:none!important}
+  .receipt-paper{width:100%;max-height:none;border:1px solid #000;box-shadow:none;animation:none}
+}

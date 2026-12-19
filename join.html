@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>合作申请 · 厚土知耕</title>
 <meta name="description" content="合作社、农技站与学校可在线申请黑土地保护合作：技术指导、数据服务、示范基地共建与研学参观。">
-<link rel="stylesheet" href="css/style.css?v=20261219d">
+<link rel="stylesheet" href="css/style.css?v=20261219e">
 </head>
 <body data-page="join">
 
@@ -190,7 +190,25 @@
   <div class="cap"></div>
 </div>
 
+<!-- 提交后的作业回执（前端生成，可打印） -->
+<div class="receipt-modal" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle" hidden>
+  <div class="receipt-scrim" data-receipt-close></div>
+  <div class="receipt-paper">
+    <button class="receipt-close" data-receipt-close aria-label="关闭回执">✕</button>
+    <p class="receipt-kicker">Field Work Order · 作业回执</p>
+    <h2 id="receiptTitle">合作申请已受理</h2>
+    <p class="receipt-no">申请编号 <b id="rcNo">HD-000000</b></p>
+    <dl class="receipt-list" id="rcList"></dl>
+    <div class="receipt-bar" aria-hidden="true"></div>
+    <p class="receipt-tip">农技员将在 2 个工作日内电话联系您，请留意来自 0432 的来电。本回执由页面即时生成，仅用于课程作业演示，不发送到服务器，也不具实际效力。</p>
+    <div class="receipt-actions">
+      <button class="btn btn-line" type="button" data-receipt-close>关闭</button>
+      <button class="btn btn-primary" type="button" id="rcPrint">打印回执</button>
+    </div>
+  </div>
+</div>
+
 <script src="js/data.js?v=20261216g"></script>
-<script src="js/main.js?v=20261216g"></script>
+<script src="js/main.js?v=20261219e"></script>
 </body>
 </html>

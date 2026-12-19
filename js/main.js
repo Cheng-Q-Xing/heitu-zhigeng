@@ -877,7 +877,7 @@
     });
   }
 
-  /* ============ 表单校验 ============ */
+  /* ============ 表单校验 + 作业回执 ============ */
   function initForm() {
     const form = $("#applyForm");
     if (!form) return;
@@ -887,6 +887,46 @@
       if (!msg) return;
       msg.textContent = text;
       msg.className = "form-msg " + (ok ? "ok" : "err");
+    }
+
+    /* 回执单：校验通过后把表单内容整理成一张可打印的回执 */
+    const modal = $("#receiptModal");
+    const rcList = $("#rcList");
+    const rcNo = $("#rcNo");
+    let lastFocus = null;
+
+    const TYPE_TEXT = { tech: "技术指导", data: "数据服务", base: "基地共建", visit: "研学参观" };
+    const NEED_TEXT = { notill: "免耕播种作业", soil: "测土配方", monitor: "墒情监测", drone: "无人机植保", train: "现场培训" };
+    const escapeHTML = (s) => String(s).replace(/[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function openReceipt(data) {
+      if (!modal || !rcList || !rcNo) return;
+      rcNo.textContent = data.no;
+      rcList.innerHTML = data.rows
+        .map(([k, v]) => `<div><dt>${escapeHTML(k)}</dt><dd>${escapeHTML(v)}</dd></div>`)
+        .join("");
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      const printBtn = $("#rcPrint");
+      if (printBtn) printBtn.focus({ preventScroll: true });
+    }
+
+    function closeReceipt() {
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+
+    if (modal) {
+      modal.querySelectorAll("[data-receipt-close]").forEach((el) => el.addEventListener("click", closeReceipt));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.hidden) closeReceipt();
+      });
+      const printBtn = $("#rcPrint");
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
     }
 
     form.addEventListener("submit", (e) => {
@@ -908,8 +948,27 @@
       if (!date) { tip("请选择希望的到田日期。", false); $("#visitDate").focus({preventScroll:true}); return; }
       if (needs.length === 0) { tip("请至少勾选一项需要的服务。", false); return; }
 
-      const no = "HD-" + String(Date.now()).slice(-6);
-      tip(`提交成功，申请编号 ${no}。农技员将在 2 个工作日内电话联系您，请留意来自 0432 的来电。`, true);
+      /* 编号规则：HD + 年月日 + 4 位尾号，答辩时可解释成“日期 + 顺序码” */
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const day = String(now.getFullYear()).slice(2) + pad(now.getMonth() + 1) + pad(now.getDate());
+      const no = "HD-" + day + "-" + String(Date.now()).slice(-4);
+
+      const needText = Array.from(needs).map((el) => NEED_TEXT[el.value] || el.value).join("、");
+
+      openReceipt({
+        no,
+        rows: [
+          ["申请人 / 单位", name + " · " + org],
+          ["回电号码", phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2")],
+          ["计划服务面积", area + " 亩"],
+          ["合作类型", TYPE_TEXT[type.value] || type.value],
+          ["希望的到田日期", date],
+          ["需要服务", needText],
+          ["受理时间", `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`]
+        ]
+      });
+      tip(`提交成功，申请编号 ${no}。回执已生成，可关闭或打印留存。`, true);
       form.reset();
     });
 
