@@ -113,6 +113,16 @@ li{margin:.25em 0}
   display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.8rem;color:#93a98c;
 }
 
+/* 页脚制图署名：沿用图纸签章的做法 */
+.foot-sign{
+  display:inline-flex;align-items:center;gap:6px;vertical-align:1px;
+  margin-left:8px;padding:2px 8px;
+  border:1px solid rgba(200,92,72,.6);color:#d1886f;
+  font-size:.9em;letter-spacing:.18em;line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+.foot-sign::before{content:"";display:block;width:5px;height:5px;background:rgba(200,92,72,.85)}
+
 /* ========== 3 通用板块 ========== */
 .crumb{padding:22px 0 6px;font-size:.82rem;color:var(--ink-light);letter-spacing:.04em}
 .crumb a:hover{color:var(--green)}
