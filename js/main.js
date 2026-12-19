@@ -1018,6 +1018,40 @@
     $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
   }
 
+  /* ============ 卡片翻转：触屏点击切换，键盘 Enter/空格 ============ */
+  function initFlips() {
+    const cards = $$(".flip");
+    if (!cards.length) return;
+    const noHover = window.matchMedia("(hover: none)").matches;
+
+    cards.forEach((card) => {
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-pressed", "false");
+
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return; /* 背面链接照常跳转 */
+        /* 有 hover 的设备上悬停即翻，点击用于固定住背面 */
+        card.classList.toggle("is-flipped");
+        card.setAttribute("aria-pressed", card.classList.contains("is-flipped") ? "true" : "false");
+      });
+
+      card.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        card.classList.toggle("is-flipped");
+        card.setAttribute("aria-pressed", card.classList.contains("is-flipped") ? "true" : "false");
+      });
+
+      /* 指针移出时清掉固定状态，避免和 hover 打架 */
+      if (!noHover) {
+        card.addEventListener("mouseleave", () => {
+          card.classList.remove("is-flipped");
+          card.setAttribute("aria-pressed", "false");
+        });
+      }
+    });
+  }
+
   /* ============ 按页面分流初始化 ============ */
   document.addEventListener("DOMContentLoaded", () => {
     const safe = (fn) => { try { fn(); } catch (e) { console.error("[init]", fn.name, e); } };
@@ -1027,6 +1061,7 @@
     safe(initYear);
     safe(initStrips);
     safe(initLightbox);
+    safe(initFlips);
 
     if (PAGE === "home") { safe(initHero); safe(initCounters); safe(initCharts); }
     if (PAGE === "data") { safe(initCharts); safe(initCounters); }

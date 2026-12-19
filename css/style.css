@@ -960,3 +960,96 @@ table.data tbody tr:hover{background:rgba(124,106,42,.08)}
   .receipt-scrim,.receipt-close,.receipt-actions{display:none!important}
   .receipt-paper{width:100%;max-height:none;border:1px solid #000;box-shadow:none;animation:none}
 }
+/* ============ 12 卡片翻转（首页服务卡 / 技术体系技术卡） ============ */
+.flip{
+  perspective:1200px;background:none;border:none;box-shadow:none;padding:0;overflow:visible;
+  cursor:pointer;outline-offset:4px;
+}
+.flip:hover{transform:none;box-shadow:none;border-color:transparent}
+.flip::before{display:none}
+.flip-inner{
+  position:relative;height:100%;min-height:300px;
+  transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.22,.72,.18,1);
+}
+.flip:hover .flip-inner,
+.flip:focus-visible .flip-inner,
+.flip.is-flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 22px;box-shadow:var(--shadow);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.flip-front{justify-content:flex-start}
+.flip-back{
+  transform:rotateY(180deg);
+  background:var(--forest-2);border-color:rgba(255,255,255,.14);color:#e8f0de;
+  box-shadow:0 18px 36px rgba(20,67,47,.22);
+}
+.flip-back .idx{color:#c9a24a}
+.flip-back h3{color:#f4f1e6;font-weight:600;letter-spacing:.02em;margin:0 0 12px}
+.flip-hint{
+  margin-top:auto;padding-top:14px;font-size:13px;letter-spacing:.08em;color:var(--green);
+}
+.flip-kicker{
+  font-size:12px;letter-spacing:.2em;color:#c9a24a;text-transform:uppercase;margin-bottom:12px;
+}
+.flip-note{
+  font-size:13px;line-height:1.7;color:#b8c9af;margin:14px 0 0;
+}
+.flip-back .more{color:#d7e6c8;border-top:1px solid rgba(255,255,255,.16);margin-top:auto;padding-top:12px}
+.flip-back .svc-metrics{margin:0}
+.flip-back .svc-metrics li{
+  border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#dbe7d3;font-size:13px;
+}
+.flip-back .svc-metrics b{color:#fff}
+
+/* 技术体系：翻转技术卡 */
+.flip-grid .flip-inner{min-height:300px}
+.tech-card .flip-back .idx{margin-bottom:10px}
+.tech-card .idx{align-self:flex-start}
+.tech-card .flip-face{padding:24px 22px}
+.tech-card .idx{
+  display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--green);
+  border:1px solid currentColor;padding:1px 7px;margin-bottom:14px;
+}
+.tech-card h3{font-size:1.08rem;margin:0 0 10px;letter-spacing:.02em}
+.tech-card p{font-size:13px;line-height:1.8;color:var(--ink-light);margin:0}
+.flip-points{list-style:none;margin:0;padding:0}
+.flip-points li{
+  font-size:13px;line-height:1.7;color:#dbe7d3;padding:9px 0 9px 16px;position:relative;
+  border-bottom:1px dashed rgba(255,255,255,.14);
+}
+.flip-points li:first-child{padding-top:0}
+.flip-points li:last-child{border-bottom:none}
+.flip-points li::before{
+  content:"";position:absolute;left:0;top:16px;width:5px;height:5px;background:#c9a24a;
+}
+.flip-points li:first-child::before{top:7px}
+/* 速查卡：不翻转，做网格收口 */
+.tech-more{
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--bg-2);border:1px dashed rgba(26,26,23,.28);border-radius:var(--radius);
+  padding:24px 22px;text-decoration:none;color:inherit;
+  transition:border-color .2s var(--ease),background .2s var(--ease);
+}
+.tech-more:hover{border-color:var(--green);background:#fff}
+.tech-more h3{margin-bottom:8px}
+.tech-more .more{margin-top:14px;font-size:13px;color:var(--green)}
+
+@media (prefers-reduced-motion:reduce){
+  .flip-inner{transition:none}
+}
+@media (max-width:1024px){
+  .flip-grid .flip-inner{min-height:300px}
+}
+@media (max-width:820px){
+  .flip-inner{min-height:0;height:auto}
+  .flip-face{position:relative;inset:auto;min-height:250px}
+  .flip-back{display:none;transform:none}
+  .flip.is-flipped .flip-front{display:none}
+  .flip.is-flipped .flip-back{display:flex}
+  .flip:hover .flip-inner,.flip:focus-visible .flip-inner{transform:none}
+  .flip.is-flipped .flip-inner{transform:none}
+}
