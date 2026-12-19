@@ -1052,6 +1052,63 @@
     });
   }
 
+  /* ============ 七棱柱：七个侧面 = 七项技术，可按钮/圆点/键盘/拖拽旋转 ============ */
+  function initPrism() {
+    const stage = $("#prismStage");
+    const prism = $("#prism");
+    if (!stage || !prism) return;
+    const faces = $$(".prism-face", prism);
+    const dots = $$("#prismDots button", stage.parentNode);
+    const n = faces.length;
+    if (!n) return;
+    const step = 360 / n;
+    let idx = 0;
+
+    const setDeg = (deg) => prism.style.setProperty("--ry", deg + "deg");
+
+    function go(i, animate) {
+      idx = ((i % n) + n) % n;
+      prism.classList.toggle("dragging", animate === false);
+      setDeg(-idx * step);
+      faces.forEach((f, k) => f.classList.toggle("is-on", k === idx));
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === idx ? "true" : "false"));
+    }
+    go(0, false);
+
+    const prev = $("#prismPrev");
+    const next = $("#prismNext");
+    if (prev) prev.addEventListener("click", () => go(idx - 1));
+    if (next) next.addEventListener("click", () => go(idx + 1));
+    dots.forEach((d) => d.addEventListener("click", () => go(+d.dataset.i)));
+
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); }
+    });
+
+    /* 拖拽旋转：松手后吸附到最近一面 */
+    let dragging = false, startX = 0, moved = 0;
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, a")) return;
+      dragging = true; startX = e.clientX; moved = 0;
+      prism.classList.add("dragging");
+      stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      moved = e.clientX - startX;
+      setDeg(-idx * step + moved * 0.35);
+    });
+    const release = () => {
+      if (!dragging) return;
+      dragging = false;
+      prism.classList.remove("dragging");
+      go(idx - Math.round(moved / 110));
+    };
+    stage.addEventListener("pointerup", release);
+    stage.addEventListener("pointercancel", release);
+  }
+
   /* ============ 按页面分流初始化 ============ */
   document.addEventListener("DOMContentLoaded", () => {
     const safe = (fn) => { try { fn(); } catch (e) { console.error("[init]", fn.name, e); } };
@@ -1066,7 +1123,7 @@
     if (PAGE === "home") { safe(initHero); safe(initCounters); safe(initCharts); }
     if (PAGE === "data") { safe(initCharts); safe(initCounters); }
     if (PAGE === "bases") { safe(initBases); }
-    if (PAGE === "tech") { safe(initAccordion); }
+    if (PAGE === "tech") { safe(initPrism); safe(initAccordion); }
     if (PAGE === "learn") { safe(initTabs); safe(initCalc); }
     if (PAGE === "join") { safe(initForm); }
     if (PAGE === "gallery") { safe(initFilm); safe(initViewfinder); }
