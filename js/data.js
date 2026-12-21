@@ -132,7 +132,7 @@ const CHART_DATA = {
   organic: {
     labels: ["2019", "2020", "2021", "2022", "2023", "2024"],
     series: [
-      { name: "免耕覆盖", color: "#6f7a3c", values: [26.4, 27.1, 28.0, 28.9, 29.6, 30.4] },
+      { name: "免耕覆盖", color: "#7c6a2a", values: [26.4, 27.1, 28.0, 28.9, 29.6, 30.4] },
       { name: "常规翻耕", color: "#b6a98c", values: [26.2, 25.8, 25.4, 25.1, 24.9, 24.6] }
     ]
   },
@@ -148,7 +148,7 @@ const CHART_DATA = {
   ndvi: {
     labels: ["长势优", "长势良", "长势中", "长势弱"],
     values: [38, 34, 21, 7],
-    colors: ["#6f7a3c", "#b08a3e", "#cbbfa4", "#b4452b"]
+    colors: ["#7c6a2a", "#b08a3e", "#cbbfa4", "#b4452b"]
   }
 };
 
